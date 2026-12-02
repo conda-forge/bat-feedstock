@@ -9,6 +9,8 @@ Package license: MIT
 
 Summary: A cat(1) clone with syntax highlighting and Git integration
 
+Development: https://github.com/sharkdp/bat
+
 Current build status
 ====================
 

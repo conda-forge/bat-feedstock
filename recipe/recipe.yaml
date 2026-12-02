@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+
+schema_version: 1
+
+context:
+  version: "0.27.0"
+
+package:
+  name: bat
+  version: ${{ version }}
+
+source:
+  url: https://github.com/sharkdp/bat/archive/v${{ version }}.tar.gz
+  sha256: e7da57c30a7bf3c731bbc95d0be29ef14bab9e26ef8f0871df8ccaee241678dc
+
+build:
+  number: 0
+  script: build
+
+requirements:
+  build:
+    - ${{ compiler('rust') }}
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - cargo-bundle-licenses
+
+tests:
+  - script:
+      - bat --help
+
+about:
+  summary: A cat(1) clone with syntax highlighting and Git integration
+  license: MIT
+  license_family: MIT
+  license_file:
+    - LICENSE-MIT
+    - THIRDPARTY.yml
+  homepage: https://github.com/sharkdp/bat
+  repository: https://github.com/sharkdp/bat
+
+extra:
+  recipe-maintainers:
+    - apcamargo
+    - dbast
